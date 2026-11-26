@@ -4,162 +4,324 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free High-Speed VPN Nodes - Daily Updated</title>
-  <style>
-    :root { --bg: #0b0f19; --card: #131a2a; --accent: #00e676; --vip: #f59e0b; --text: #f1f5f9; --muted: #94a3b8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
-    .container { max-width: 480px; width: 100%; }
-    .badge { display: inline-block; background: rgba(0,230,118,0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    h1 { font-size: 21px; line-height: 1.3; margin-bottom: 8px; }
-    .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-    .card { background: var(--card); border: 1px solid #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .node-info h3 { font-size: 15px; margin-bottom: 4px; }
-    .node-info span { font-size: 12px; color: var(--accent); }
-    .vip-tag { background: rgba(245,158,11,0.15); color: var(--vip); font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; margin-left: 4px; }
-    .btn-free { background: var(--accent); color: #052e16; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    .btn-vip { background: var(--vip); color: #000; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    #free-box { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #334155; }
-    input.sub-url { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #1e293b; margin: 6px 0; background: #020617; color: #00e676; font-size: 12px; }
-    .hint { font-size: 11px; color: #94a3b8; margin-top: 6px; }
-    .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
-    .modal { background: #1e293b; border: 1px solid var(--vip); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; text-align: center; position: relative; }
-    .close-x { position: absolute; top: 12px; right: 14px; color: #94a3b8; font-size: 18px; cursor: pointer; background: none; border: none; }
-    .share-btns { display: flex; gap: 10px; margin: 16px 0 8px; }
-    .btn-wa, .btn-tg { flex: 1; text-decoration: none; color: #fff; padding: 12px 8px; border-radius: 8px; font-weight: 700; font-size: 13px; text-align: center; display: block; }
-    .btn-wa { background: #25D366; }
-    .btn-tg { background: #0088cc; }
-    .btn-final { display: none; width: 100%; background: var(--accent); color: #052e16; border: none; padding: 12px; border-radius: 8px; font-weight: 800; margin-top: 12px; cursor: pointer; font-size: 14px; }
-    .tg-box { background: #172554; border: 1px solid #1d4ed8; border-radius: 12px; padding: 14px; text-align: center; margin-top: 18px; }
-    .tg-box a { color: #60a5fa; font-weight: 700; text-decoration: none; font-size: 14px; }
-  </style>
   <script type="text/javascript" src="https://filestrue.com/script_include.php?id=1922628"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #222e47;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00e676;
+      --vip: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px 14px 36px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { max-width: 480px; width: 100%; }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 22px; line-height: 1.3; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 20px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card.free-card { border-color: rgba(0, 230, 118, 0.45); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .node-info h3 { font-size: 15px; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .node-info span { font-size: 12px; color: var(--muted); display: block; }
+    .vip-tag {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--vip);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.85; }
+    .btn-free {
+      background: var(--accent);
+      color: #052e16;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+    .btn-vip {
+      background: var(--vip);
+      color: #1f1300;
+      padding: 10px 16px;
+      white-space: nowrap;
+    }
+
+    #free-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .sub-url {
+      width: 100%;
+      padding: 10px 12px;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .btn-copy {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .tg-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #172554, #1e3a8a);
+      border: 1px solid #2563eb;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .tg-banner p { font-size: 12px; color: #cbd5e1; margin-bottom: 10px; }
+    .tg-link {
+      display: inline-block;
+      color: #60a5fa;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .modal-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 22px 18px;
+      max-width: 380px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+      padding: 4px;
+    }
+    .modal-box h2 { font-size: 17px; color: var(--vip); margin-bottom: 10px; }
+    .modal-box p { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 18px; }
+    .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-wa { background: #25d366; color: #052e16; padding: 12px 10px; font-size: 14px; }
+    .btn-tg { background: #229ed9; color: #ffffff; padding: 12px 10px; font-size: 14px; }
+    .btn-unlock-final {
+      display: none;
+      width: 100%;
+      background: var(--accent);
+      color: #052e16;
+      padding: 13px;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
-    <div class="badge" id="geo-badge">● LIVE NODES UPDATED TODAY</div>
-    <h1 id="main-title">Free Low-Ping VPN Nodes (US / SG / UK)</h1>
-    <p class="sub">Test our free public node first. Need ultra-low ping? Unlock VIP below.</p>
+    <div class="badge">● Live Nodes Updated Today</div>
+    <h1>Free Low-Ping VPN Nodes (US / SG / UK)</h1>
+    <p class="sub">Try our free public node first. Need ultra-low ping? Tap below to unlock VIP.</p>
 
-    <div class="card" style="border-color: rgba(0,230,118,0.4);">
+    <!-- Free Node -->
+    <div class="card free-card">
       <div class="card-top">
         <div class="node-info">
-          <h3>🌐 Free-Public-Node-01</h3>
-          <span>● Free Access • No Task Needed</span>
+          <h3>🌐 Free Public Node-01</h3>
+          <span>🟢 Free Access • No Tasks Needed</span>
         </div>
-        <button class="btn-free" onclick="showFreeNode()">Get Free Link</button>
+        <button class="btn-free" onclick="toggleFreeBox()">Get Free Link</button>
       </div>
       <div id="free-box">
-        <input class="sub-url" id="free-link" readonly value="https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt" />
-        <button class="btn-free" id="copy-btn" style="width:100%;" onclick="copyText()">Copy Free Subscription URL</button>
-        <p class="hint">Import into v2rayNG or Clash Meta. Slow during peak hours? Unlock VIP below 👇</p>
+        <input id="subUrl" class="sub-url" type="text" readonly value="https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt" />
+        <button id="copyBtn" class="btn-copy" onclick="copyFreeLink()">Copy Free Subscription Link</button>
+        <p class="hint">Import into v2rayNG or Clash Meta. Slow during peak hours? Tap below to unlock VIP 👇</p>
       </div>
     </div>
 
+    <!-- VIP Node 1 -->
     <div class="card">
       <div class="card-top">
         <div class="node-info">
           <h3>🇸🇬 SG-Gaming-Pro <span class="vip-tag">VIP 15ms</span></h3>
-          <span style="color:#cbd5e1;">● Dedicated Bandwidth • MLBB / Free Fire</span>
+          <span>🔵 Dedicated Bandwidth • MLBB / Free Fire</span>
         </div>
-        <button class="btn-vip" onclick="openVipModal()">Unlock VIP</button>
+        <button class="btn-vip" onclick="openShareModal()">Unlock VIP</button>
       </div>
     </div>
 
+    <!-- VIP Node 2 -->
     <div class="card">
       <div class="card-top">
         <div class="node-info">
-          <h3>🇺🇸 US-Clean-IP <span class="vip-tag">VIP PRIVATE</span></h3>
-          <span style="color:#cbd5e1;">● Fast US IP • Best for Surveys & Crypto</span>
+          <h3>🇺🇸 US-Clean-IP <span class="vip-tag">VIP Private</span></h3>
+          <span>🔵 Fast US IP • Best for Surveys &amp; Crypto</span>
         </div>
-        <button class="btn-vip" onclick="openVipModal()">Unlock VIP</button>
+        <button class="btn-vip" onclick="openShareModal()">Unlock VIP</button>
       </div>
     </div>
 
-    <div class="tg-box">
-      <p style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">Daily VIP node drops & free rewards in our channel:</p>
-      <a href="https://t.me/你的频道用户名" target="_blank">👉 Join Official Telegram Channel</a>
+    <!-- Official Telegram Channel -->
+    <div class="tg-banner">
+      <p>Daily VIP Node Drops &amp; Free Rewards in our channel:</p>
+      <a class="tg-link" href="https://t.me/freevpn_ph_ng" target="_blank" rel="noopener noreferrer">👉 Join Official Telegram Channel</a>
     </div>
   </div>
 
-  <div class="modal-bg" id="vip-modal">
-    <div class="modal">
-      <button class="close-x" onclick="closeVipModal()">✕</button>
-      <h3 style="color:#f59e0b; margin-bottom:6px;">⚡ Unlock VIP Dedicated Node</h3>
-      <p style="font-size:13px; color:#cbd5e1;">Like our free node? Share with <b>1 friend or group</b> to unlock the private VIP link:</p>
+  <!-- Viral Share Modal -->
+  <div id="shareModal" class="modal-mask" onclick="handleMaskClick(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2>⚡ Unlock VIP Exclusive Nodes</h2>
+      <p id="modalDesc">Enjoying our free nodes? Share with 1 friend or 1 group to unlock the exclusive VIP link:</p>
 
-      <div class="share-btns" id="share-actions">
-        <a class="btn-wa" id="wa-link" target="_blank" onclick="markShared()">Share WhatsApp</a>
-        <a class="btn-tg" id="tg-link" target="_blank" onclick="markShared()">Share Telegram</a>
+      <div id="shareBtns" class="share-grid">
+        <button class="btn-wa" onclick="shareWhatsApp()">Share WhatsApp</button>
+        <button class="btn-tg" onclick="shareTelegram()">Share Telegram</button>
       </div>
 
-      <button class="btn-final" id="final-btn" onclick="triggerCPALocker()">✅ Shared! Tap to Unlock VIP Link</button>
+      <button id="finalUnlockBtn" class="btn-unlock-final" onclick="triggerLocker()">✅ Shared! Tap to Unlock VIP Link</button>
     </div>
   </div>
 
   <script>
-    const pageUrl = "https://rewards-hub-3to.pages.dev/vpn";
-    const shareText = encodeURIComponent("🔥 Legit free VPN nodes! Tested the free one on v2rayNG/Clash and it works with zero cost. Grab yours: " + pageUrl);
+    const PAGE_URL = "https://rewards-hub-3to.pages.dev/vpn";
+    const SHARE_TEXT = "🔥 Legit free VPN nodes! Tested the free one on v2rayNG/Clash and it works with zero cost. Grab yours:";
+    const STORAGE_KEY = "vpn_shared_v1";
 
-    document.getElementById("wa-link").href = "https://api.whatsapp.com/send?text=" + shareText;
-    document.getElementById("tg-link").href = "https://t.me/share/url?url=" + encodeURIComponent(pageUrl) + "&text=" + shareText;
-
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (tz.includes("Manila")) {
-        document.getElementById("geo-badge").innerText = "🇵🇭 PHILIPPINES SPECIAL • FREE & VIP NODES";
-        document.getElementById("main-title").innerText = "Free Low-Ping VPN for MLBB & Free Fire (PH)";
-      } else if (tz.includes("Lagos")) {
-        document.getElementById("geo-badge").innerText = "🇳🇬 NIGERIA SPECIAL • FREE & VIP NODES";
-        document.getElementById("main-title").innerText = "Free Fast US/UK VPN for Crypto & Tasks (NG)";
-      }
-    } catch (e) {}
-
-    function showFreeNode() {
-      document.getElementById("free-box").style.display = "block";
+    function toggleFreeBox() {
+      const box = document.getElementById("free-box");
+      box.style.display = box.style.display === "block" ? "none" : "block";
     }
 
-    function openVipModal() {
-      document.getElementById("vip-modal").style.display = "flex";
-      if (localStorage.getItem("vip_shared") === "1") {
-        document.getElementById("share-actions").style.display = "none";
-        document.getElementById("final-btn").style.display = "block";
+    function copyFreeLink() {
+      const input = document.getElementById("subUrl");
+      const btn = document.getElementById("copyBtn");
+      const done = () => {
+        btn.textContent = "✅ Copied! Import into v2rayNG / Clash";
+        setTimeout(() => { btn.textContent = "Copy Free Subscription Link"; }, 2500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(done).catch(() => fallbackCopy(input, done));
+      } else {
+        fallbackCopy(input, done);
       }
     }
 
-    function closeVipModal() {
-      document.getElementById("vip-modal").style.display = "none";
+    function fallbackCopy(input, callback) {
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try { document.execCommand("copy"); } catch (e) {}
+      callback();
+    }
+
+    function openShareModal() {
+      const modal = document.getElementById("shareModal");
+      if (localStorage.getItem(STORAGE_KEY) === "1") {
+        showUnlockButton();
+      }
+      modal.classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("shareModal").classList.remove("show");
+    }
+
+    function handleMaskClick(e) {
+      if (e.target.id === "shareModal") closeModal();
+    }
+
+    function shareWhatsApp() {
+      const msg = encodeURIComponent(SHARE_TEXT + " " + PAGE_URL);
+      window.open("https://wa.me/?text=" + msg, "_blank");
+      markShared();
+    }
+
+    function shareTelegram() {
+      const url = encodeURIComponent(PAGE_URL);
+      const text = encodeURIComponent(SHARE_TEXT);
+      window.open("https://t.me/share/url?url=" + url + "&text=" + text, "_blank");
+      markShared();
     }
 
     function markShared() {
-      localStorage.setItem("vip_shared", "1");
-      setTimeout(() => {
-        document.getElementById("share-actions").style.display = "none";
-        document.getElementById("final-btn").style.display = "block";
-      }, 1200);
+      localStorage.setItem(STORAGE_KEY, "1");
+      setTimeout(showUnlockButton, 1200);
     }
 
-    function triggerCPALocker() {
-      closeVipModal();
+    function showUnlockButton() {
+      document.getElementById("shareBtns").style.display = "none";
+      document.getElementById("modalDesc").textContent = "Share verified! Tap the green button below to access your VIP link:";
+      document.getElementById("finalUnlockBtn").style.display = "block";
+    }
+
+    function triggerLocker() {
+      closeModal();
       if (typeof call_locker === "function") {
         call_locker();
       } else {
-        alert("Verification loading... Please ensure ad-blocker is off and try again.");
+        alert("Verification is still loading, please tap again in 2 seconds.");
       }
-    }
-
-    function copyText() {
-      const el = document.getElementById("free-link");
-      const btn = document.getElementById("copy-btn");
-      el.select();
-      el.setSelectionRange(0, 99999);
-      try {
-        navigator.clipboard.writeText(el.value);
-      } catch (e) {
-        document.execCommand("copy");
-      }
-      btn.innerText = "✅ Copied! Paste in v2rayNG / Clash";
-      setTimeout(() => { btn.innerText = "Copy Free Subscription URL"; }, 2500);
     }
   </script>
 </body>
