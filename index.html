@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="no-referrer">
+    <title>Daily Rewards & Exclusive Giveaways 2026</title>
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-card: #131b2e;
+            --bg-card-hover: #1a243d;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px 40px;
+            background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(19, 27, 46, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 99px;
+            padding: 6px 14px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            margin-right: 6px;
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .geo-switcher {
+            background: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 3px 8px;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .offers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .offer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card:active {
+            transform: scale(0.98);
+        }
+
+        .offer-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-hot {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-fast {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-right: 72px;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .meta-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <div>
+            <span class="status-dot"></span>
+            <span id="region-label">Checking availability...</span>
+        </div>
+        <select id="region-select" class="geo-switcher" onchange="renderOffers(this.value)">
+            <option value="PH">🇵🇭 Philippines</option>
+            <option value="NG">🇳🇬 Nigeria</option>
+        </select>
+    </div>
+
+    <div class="hero">
+        <h1>Claim Your Exclusive Mobile Rewards</h1>
+        <p>Select an active campaign below and complete the quick verification to unlock your reward.</p>
+    </div>
+
+    <div id="offers-container" class="offers-list"></div>
+
+    <div class="footer">
+        <p>100% Free Participation &bull; No Purchase Required &bull; Verified Sponsor Campaigns</p>
+        <p style="margin-top: 4px;">&copy; 2026 Rewards Portal. All trademarks belong to their respective owners.</p>
+    </div>
+</div>
+
+<script>
+    const OFFERS_DB = {
+        PH: [
+            {
+                id: "72104",
+                devices: ["android", "ios", "desktop"],
+                icon: "🛡️",
+                badge: "Top Reward",
+                badgeClass: "badge-hot",
+                title: "Singlife PH Digital Protection App",
+                desc: "Install the official Singlife Philippines app and complete a quick registration to claim your welcome reward.",
+                meta: "📱 Android & iOS • 1 Min",
+                cta: "Install & Claim →",
+                url: "https://singingfiles.com/show.php?l=0&u=2567446&id=72104"
+            },
+            {
+                id: "58533",
+                devices: ["android"],
+                icon: "⌚",
+                badge: "Fastest",
+                badgeClass: "badge-fast",
+                title: "Win a Brand New Smart Watch!",
+                desc: "Enter your basic contact details to join today's instant Smart Watch giveaway for Philippines residents.",
+                meta: "🤖 Android • 30 Sec",
+                cta: "Enter Now →",
+                url: "https://singingfiles.com/show.php?l=0&u=2567446&id=58533"
+            },
+            {
+                id: "75849",
+                devices: ["android"],
+                icon: "📱",
+                badge: "Popular",
+                badgeClass: "badge-fast",
+                title: "Win a Samsung Galaxy A53!",
+                desc: "Submit your valid email and mobile info for a chance to receive a brand new Samsung Galaxy A53.",
+                meta: "🤖 Android • 30 Sec",
+                cta: "Claim Entry →",
+                url: "https://singingfiles.com/show.php?l=0&u=2567446&id=75849"
+            }
+        ],
+        NG: [
+            {
+                id: "70076",
+                devices: ["android", "ios"],
+                icon: "📱",
+                badge: "Hot Offer",
+                badgeClass: "badge-hot",
+                title: "Get the New Samsung Galaxy S25!",
+                desc: "Enter your information now for an instant opportunity to win the flagship Samsung Galaxy S25 smartphone.",
+                meta: "📱 Mobile • 30 Sec",
+                cta: "Claim Now →",
+                url: "https://singingfiles.com/show.php?l=0&u=2567446&id=70076"
+            },
+            {
+                id: "63318",
+                devices: ["android", "desktop"],
+                icon: "🎮",
+                badge: "Trending",
+                badgeClass: "badge-fast",
+                title: "Win Your Own PlayStation 5!",
+                desc: "Complete a quick entry form to participate in this week's PlayStation 5 console giveaway for Nigeria.",
+                meta: "💻 Desktop & Android",
+                cta: "Enter Draw →",
+                url: "https://singingfiles.com/show.php?l=0&u=2567446&id=63318"
+            },
+            {
+                id: "59807",
+                devices: ["android", "ios", "desktop"],
+                icon: "💰",
+                badge: "Instant",
+                badgeClass: "badge-fast",
+                title: "Financial Survey Rewards Program",
+                desc: "Answer a few short financial preference questions and submit your details to unlock sponsor rewards.",
+                meta: "🌐 All Devices • 1 Min",
+                cta: "Start Survey →",
+                url: "https://singingfiles.com/show.php?l=0&u=2567446&id=59807"
+            }
+        ]
+    };
+
+    function getDeviceType() {
+        var ua = navigator.userAgent || "";
+        if (/android/i.test(ua)) return "android";
+        if (/iPad|iPhone|iPod/.test(ua)) return "ios";
+        return "desktop";
+    }
+
+    function getTrackingSuffix() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var src = (params.get("s") || "direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 20);
+            return "&tracking_id=" + encodeURIComponent(src);
+        } catch (e) {
+            return "";
+        }
+    }
+
+    function renderOffers(countryCode) {
+        var code = OFFERS_DB[countryCode] ? countryCode : "PH";
+        var device = getDeviceType();
+        var suffix = getTrackingSuffix();
+
+        document.getElementById("region-select").value = code;
+        document.getElementById("region-label").textContent =
+            code === "PH" ? "Active Offers: Philippines" : "Active Offers: Nigeria";
+
+        // Prioritize offers compatible with visitor's current device
+        var sorted = OFFERS_DB[code].slice().sort(function(a, b) {
+            var aMatch = a.devices.indexOf(device) !== -1 ? 1 : 0;
+            var bMatch = b.devices.indexOf(device) !== -1 ? 1 : 0;
+            return bMatch - aMatch;
+        });
+
+        document.getElementById("offers-container").innerHTML = sorted.map(function(item) {
+            return '<a href="' + item.url + suffix + '" target="_blank" rel="noopener noreferrer nofollow" class="offer-card">' +
+                '<span class="badge ' + item.badgeClass + '">' + item.badge + '</span>' +
+                '<div class="card-header">' +
+                    '<div class="icon-box">' + item.icon + '</div>' +
+                    '<div class="card-title">' + item.title + '</div>' +
+                '</div>' +
+                '<div class="card-desc">' + item.desc + '</div>' +
+                '<div class="card-footer">' +
+                    '<span class="meta-tag">' + item.meta + '</span>' +
+                    '<span class="cta-btn">' + item.cta + '</span>' +
+                '</div>' +
+            '</a>';
+        }).join("");
+    }
+
+    function detectCountry() {
+        // Tier 1: Cloudflare native edge trace (zero rate-limit, same-origin on Pages)
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function() { controller.abort(); }, 2000) : null;
+
+        fetch("/cdn-cgi/trace", controller ? { signal: controller.signal } : {})
+            .then(function(res) { return res.ok ? res.text() : Promise.reject(); })
+            .then(function(text) {
+                if (timer) clearTimeout(timer);
+                var match = text.match(/loc=([A-Z]{2})/);
+                var loc = match ? match[1] : "";
+                if (loc === "NG" || loc === "PH") {
+                    renderOffers(loc);
+                } else {
+                    fallbackByTimezone();
+                }
+            })
+            .catch(function() {
+                if (timer) clearTimeout(timer);
+                fallbackByTimezone();
+            });
+    }
+
+    function fallbackByTimezone() {
+        try {
+            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+            if (tz.indexOf("Lagos") !== -1 || tz.indexOf("Africa") !== -1) {
+                renderOffers("NG");
+                return;
+            }
+        } catch (e) {}
+        renderOffers("PH");
+    }
+
+    detectCountry();
+</script>
+</body>
+</html>
