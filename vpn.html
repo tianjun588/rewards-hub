@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free High-Speed VPN Nodes - Daily Updated</title>
+  <style>
+    :root { --bg: #0b0f19; --card: #131a2a; --accent: #00e676; --vip: #f59e0b; --text: #f1f5f9; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
+    .container { max-width: 480px; width: 100%; }
+    .badge { display: inline-block; background: rgba(0,230,118,0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    h1 { font-size: 21px; line-height: 1.3; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .node-info h3 { font-size: 15px; margin-bottom: 4px; }
+    .node-info span { font-size: 12px; color: var(--accent); }
+    .vip-tag { background: rgba(245,158,11,0.15); color: var(--vip); font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; margin-left: 4px; }
+    .btn-free { background: var(--accent); color: #052e16; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .btn-vip { background: var(--vip); color: #000; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    #free-box { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #334155; }
+    input.sub-url { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #1e293b; margin: 6px 0; background: #020617; color: #00e676; font-size: 12px; }
+    .hint { font-size: 11px; color: #94a3b8; margin-top: 6px; }
+    .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999; justify-content: center; align-items: center; padding: 16px; }
+    .modal { background: #1e293b; border: 1px solid var(--vip); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; text-align: center; position: relative; }
+    .close-x { position: absolute; top: 12px; right: 14px; color: #94a3b8; font-size: 18px; cursor: pointer; background: none; border: none; }
+    .share-btns { display: flex; gap: 10px; margin: 16px 0 8px; }
+    .btn-wa, .btn-tg { flex: 1; text-decoration: none; color: #fff; padding: 12px 8px; border-radius: 8px; font-weight: 700; font-size: 13px; text-align: center; display: block; }
+    .btn-wa { background: #25D366; }
+    .btn-tg { background: #0088cc; }
+    .btn-final { display: none; width: 100%; background: var(--accent); color: #052e16; border: none; padding: 12px; border-radius: 8px; font-weight: 800; margin-top: 12px; cursor: pointer; font-size: 14px; }
+    .tg-box { background: #172554; border: 1px solid #1d4ed8; border-radius: 12px; padding: 14px; text-align: center; margin-top: 18px; }
+    .tg-box a { color: #60a5fa; font-weight: 700; text-decoration: none; font-size: 14px; }
+  </style>
+  <script type="text/javascript" src="https://filestrue.com/script_include.php?id=1922628"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="badge" id="geo-badge">● LIVE NODES UPDATED TODAY</div>
+    <h1 id="main-title">Free Low-Ping VPN Nodes (US / SG / UK)</h1>
+    <p class="sub">Test our free public node first. Need ultra-low ping? Unlock VIP below.</p>
+
+    <div class="card" style="border-color: rgba(0,230,118,0.4);">
+      <div class="card-top">
+        <div class="node-info">
+          <h3>🌐 Free-Public-Node-01</h3>
+          <span>● Free Access • No Task Needed</span>
+        </div>
+        <button class="btn-free" onclick="showFreeNode()">Get Free Link</button>
+      </div>
+      <div id="free-box">
+        <input class="sub-url" id="free-link" readonly value="https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt" />
+        <button class="btn-free" id="copy-btn" style="width:100%;" onclick="copyText()">Copy Free Subscription URL</button>
+        <p class="hint">Import into v2rayNG or Clash Meta. Slow during peak hours? Unlock VIP below 👇</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="node-info">
+          <h3>🇸🇬 SG-Gaming-Pro <span class="vip-tag">VIP 15ms</span></h3>
+          <span style="color:#cbd5e1;">● Dedicated Bandwidth • MLBB / Free Fire</span>
+        </div>
+        <button class="btn-vip" onclick="openVipModal()">Unlock VIP</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="node-info">
+          <h3>🇺🇸 US-Clean-IP <span class="vip-tag">VIP PRIVATE</span></h3>
+          <span style="color:#cbd5e1;">● Fast US IP • Best for Surveys & Crypto</span>
+        </div>
+        <button class="btn-vip" onclick="openVipModal()">Unlock VIP</button>
+      </div>
+    </div>
+
+    <div class="tg-box">
+      <p style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">Daily VIP node drops & free rewards in our channel:</p>
+      <a href="https://t.me/你的频道用户名" target="_blank">👉 Join Official Telegram Channel</a>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="vip-modal">
+    <div class="modal">
+      <button class="close-x" onclick="closeVipModal()">✕</button>
+      <h3 style="color:#f59e0b; margin-bottom:6px;">⚡ Unlock VIP Dedicated Node</h3>
+      <p style="font-size:13px; color:#cbd5e1;">Like our free node? Share with <b>1 friend or group</b> to unlock the private VIP link:</p>
+
+      <div class="share-btns" id="share-actions">
+        <a class="btn-wa" id="wa-link" target="_blank" onclick="markShared()">Share WhatsApp</a>
+        <a class="btn-tg" id="tg-link" target="_blank" onclick="markShared()">Share Telegram</a>
+      </div>
+
+      <button class="btn-final" id="final-btn" onclick="triggerCPALocker()">✅ Shared! Tap to Unlock VIP Link</button>
+    </div>
+  </div>
+
+  <script>
+    const pageUrl = "https://rewards-hub-3to.pages.dev/vpn";
+    const shareText = encodeURIComponent("🔥 Legit free VPN nodes! Tested the free one on v2rayNG/Clash and it works with zero cost. Grab yours: " + pageUrl);
+
+    document.getElementById("wa-link").href = "https://api.whatsapp.com/send?text=" + shareText;
+    document.getElementById("tg-link").href = "https://t.me/share/url?url=" + encodeURIComponent(pageUrl) + "&text=" + shareText;
+
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (tz.includes("Manila")) {
+        document.getElementById("geo-badge").innerText = "🇵🇭 PHILIPPINES SPECIAL • FREE & VIP NODES";
+        document.getElementById("main-title").innerText = "Free Low-Ping VPN for MLBB & Free Fire (PH)";
+      } else if (tz.includes("Lagos")) {
+        document.getElementById("geo-badge").innerText = "🇳🇬 NIGERIA SPECIAL • FREE & VIP NODES";
+        document.getElementById("main-title").innerText = "Free Fast US/UK VPN for Crypto & Tasks (NG)";
+      }
+    } catch (e) {}
+
+    function showFreeNode() {
+      document.getElementById("free-box").style.display = "block";
+    }
+
+    function openVipModal() {
+      document.getElementById("vip-modal").style.display = "flex";
+      if (localStorage.getItem("vip_shared") === "1") {
+        document.getElementById("share-actions").style.display = "none";
+        document.getElementById("final-btn").style.display = "block";
+      }
+    }
+
+    function closeVipModal() {
+      document.getElementById("vip-modal").style.display = "none";
+    }
+
+    function markShared() {
+      localStorage.setItem("vip_shared", "1");
+      setTimeout(() => {
+        document.getElementById("share-actions").style.display = "none";
+        document.getElementById("final-btn").style.display = "block";
+      }, 1200);
+    }
+
+    function triggerCPALocker() {
+      closeVipModal();
+      if (typeof call_locker === "function") {
+        call_locker();
+      } else {
+        alert("Verification loading... Please ensure ad-blocker is off and try again.");
+      }
+    }
+
+    function copyText() {
+      const el = document.getElementById("free-link");
+      const btn = document.getElementById("copy-btn");
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        navigator.clipboard.writeText(el.value);
+      } catch (e) {
+        document.execCommand("copy");
+      }
+      btn.innerText = "✅ Copied! Paste in v2rayNG / Clash";
+      setTimeout(() => { btn.innerText = "Copy Free Subscription URL"; }, 2500);
+    }
+  </script>
+</body>
+</html>
