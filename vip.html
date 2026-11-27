@@ -3,130 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Fast Free & VIP V2Ray Nodes (PH / NG)</title>
+  <title>VIP Nodes Unlocked — Fast SG & US Pool</title>
   <script type="text/javascript" src="https://filestrue.com/script_include.php?id=1922628"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #0b0f19; color: #e2e8f0; padding: 14px; line-height: 1.5; }
     .container { max-width: 480px; margin: 0 auto; }
-    .fb-banner { display: none; background: #fef08a; color: #713f12; font-size: 12px; font-weight: 700; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #facc15; }
-    .badge { display: inline-block; background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(52, 211, 153, 0.3); margin-bottom: 8px; }
+    .badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; margin-bottom: 8px; }
     h1 { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-    .sub { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
+    .sub { font-size: 13px; color: #94a3b8; margin-bottom: 14px; }
     .card { background: #131b2e; border: 1px solid #1e293b; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
-    .card-vip { border: 1.5px solid #f59e0b; background: linear-gradient(180deg, #1f1926 0%, #131b2e 100%); position: relative; }
-    .vip-tag { position: absolute; top: -10px; right: 14px; background: #f59e0b; color: #000; font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 99px; }
+    .card-ultra { border: 1.5px solid #f59e0b; background: linear-gradient(180deg, #1f1926 0%, #131b2e 100%); }
     .card-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 8px; }
-    .stats { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .stat-pill { background: #0f172a; border: 1px solid #334155; font-size: 11px; color: #cbd5e1; padding: 3px 8px; border-radius: 6px; }
-    .code-box { background: #090d16; border: 1px dashed #334155; border-radius: 8px; padding: 10px; font-size: 11px; color: #38bdf8; word-break: break-all; margin-bottom: 10px; font-family: monospace; user-select: all; }
-    .btn { width: 100%; border: none; border-radius: 10px; padding: 13px 14px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s; text-decoration: none; }
+    .code-box { background: #090d16; border: 1px dashed #34d399; border-radius: 8px; padding: 10px; font-size: 11px; color: #34d399; word-break: break-all; margin-bottom: 10px; font-family: monospace; user-select: all; }
+    .btn { width: 100%; border: none; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; display: block; text-align: center; }
     .btn:active { transform: scale(0.98); }
-    .btn-free { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
-    .btn-cpa { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; font-size: 16px; padding: 15px; box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35); }
-    .btn-wa { background: #16a34a; color: #fff; font-size: 14px; padding: 11px; }
-    .btn-native { background: #2563eb; color: #fff; font-size: 13px; padding: 10px; margin-top: 8px; }
-    .btn-tg { background: #0284c7; color: #fff; }
-    .alt-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #334155; }
-    .alt-label { font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 8px; }
-    .progress-wrap { background: #0f172a; border-radius: 99px; height: 9px; overflow: hidden; margin-bottom: 6px; border: 1px solid #334155; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #10b981); transition: width 0.3s ease; }
-    .hint { font-size: 12px; color: #fbbf24; text-align: center; margin-top: 8px; min-height: 18px; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 99px; display: none; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.4); white-space: nowrap; }
-    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; }
+    .btn-copy { background: #10b981; color: #022c22; }
+    .btn-cpa { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-tg { background: #0284c7; color: #fff; margin-top: 8px; }
+    .btn-share { background: #facc15; color: #000; margin-top: 8px; }
+    .warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px; padding: 12px; font-size: 12px; color: #fde68a; margin-bottom: 14px; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 99px; display: none; z-index: 9999; white-space: nowrap; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Auto-shown only inside Facebook / Instagram In-App Browser -->
-    <div class="fb-banner" id="fbBanner">
-      ⚠️ Using Facebook Browser? Tap <b>"⋮"</b> at top-right → <b>"Open in Chrome"</b> for instant unlock & 1-tap copy!
-    </div>
+    <span class="badge">🔓 VIP ACCESS UNLOCKED</span>
+    <h1>Your High-Speed VIP Nodes</h1>
+    <p class="sub">Copy either subscription link into <b>v2rayNG</b> or <b>Clash</b> → tap <b>"Update Subscription"</b>.</p>
 
-    <span class="badge">● LIVE AUTO-UPDATE · PH & NG OPTIMIZED</span>
-    <h1>Low-Ping Gaming & Fast VPN Nodes</h1>
-    <p class="sub">Fix MLBB / Free Fire high ping, save mobile data, and unlock fast TikTok, YouTube & Airdrops on v2rayNG / Clash.</p>
-
-    <!-- TIER 1: FREE PUBLIC BAIT (BUILDS TRUST) -->
     <div class="card">
-      <div class="card-title">🟢 Tier 1: Free Public Subscription</div>
-      <div class="stats">
-        <span class="stat-pill">Speed: Standard</span>
-        <span class="stat-pill">Cost: $0 Forever</span>
-        <span class="stat-pill">v2rayNG / Clash</span>
-      </div>
-      <div class="code-box" id="freeLink">https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub1.txt</div>
-      <button class="btn btn-free" onclick="safeCopy('freeLink', '✅ Free link copied! Paste into v2rayNG.')">📋 Copy Free Node Link</button>
+      <div class="card-title">⚡ VIP Pool #1 (SG / US Daily Fast Pool)</div>
+      <div class="code-box" id="vip1">https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/All_Configs_Sub.txt</div>
+      <button class="btn btn-copy" onclick="safeCopyText(document.getElementById('vip1').innerText, '✅ VIP Pool #1 Copied!')">📋 Copy VIP Pool #1</button>
     </div>
 
-    <!-- TIER 2: HIGH-CONVERTING DUAL ENGINE -->
-    <div class="card card-vip">
-      <span class="vip-tag">🔥 15ms GAMING VIP</span>
-      <div class="card-title">⚡ Tier 2: Private SG / US / UK VIP Pool</div>
-      <div class="stats">
-        <span class="stat-pill">SG Ping: ~15ms</span>
-        <span class="stat-pill">Clean IP / Anti-Lag</span>
-        <span class="stat-pill">Auto-Refresh Daily</span>
-      </div>
-
-      <!-- PRIMARY MONETIZATION: CPAGRIP -->
-      <button class="btn btn-cpa" id="cpaBtn" onclick="triggerLocker()">🚀 Instant Unlock All VIP (15 Sec)</button>
-      <div class="hint" id="cpaHint"></div>
-
-      <!-- SECONDARY VIRAL ENGINE: SHARE 3x -->
-      <div class="alt-box">
-        <div class="alt-label" id="waText">No time? Share to 3 Groups/Friends to unlock free (0 / 3)</div>
-        <div class="progress-wrap">
-          <div class="progress-bar" id="waBar"></div>
-        </div>
-        <button class="btn btn-wa" id="waBtn" onclick="shareViaWhatsApp()">💬 Share on WhatsApp (0/3)</button>
-        <button class="btn btn-native" id="nativeBtn" style="display:none;" onclick="shareViaNative()">📤 Share on Messenger / Facebook</button>
-        <div class="hint" id="waHint"></div>
-      </div>
-    </div>
-
-    <!-- RETENTION CHANNEL -->
     <div class="card">
-      <div class="card-title">📢 Daily Backup Node Channel</div>
-      <p class="sub" style="margin-bottom:10px;">Join our Telegram channel for daily SG/US node drops and private gaming configs.</p>
-      <a class="btn btn-tg" href="https://t.me/freevpn_ph_ng" target="_blank" rel="noopener">✈️ Join @freevpn_ph_ng on Telegram</a>
+      <div class="card-title">🛡️ VIP Pool #2 (Global Backup Pool)</div>
+      <div class="code-box" id="vip2">https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt</div>
+      <button class="btn btn-copy" onclick="safeCopyText(document.getElementById('vip2').innerText, '✅ VIP Pool #2 Copied!')">📋 Copy VIP Pool #2</button>
     </div>
 
-    <div class="footer">Open in Chrome for best speed · Auto-refreshed daily</div>
+    <!-- SECONDARY UPSELL HOOK FOR SHARE-TRAFFIC -->
+    <div class="card card-ultra" id="ultraCard">
+      <div class="card-title">👑 Ultra-Low Ping Private Gaming Line (10ms SG)</div>
+      <p class="sub" style="margin-bottom:10px;">Want dedicated zero-lag MLBB / Free Fire & clean residential IP nodes without public crowding?</p>
+      <button class="btn btn-cpa" onclick="triggerUltra()">🚀 Unlock Private 10ms Line (1 Quick Step)</button>
+    </div>
+
+    <!-- VIRAL RETENTION HOOK -->
+    <div class="warn">
+      <b>⚠️ Keep Your Access Active:</b> Public VIP pools refresh every 24h. Share this free page with 3 teammates so our servers stay free!
+      <button class="btn btn-share" onclick="copyInvite()">🔥 Copy Invite Message for Friends / Groups</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📢 Never Lose Connection Again</div>
+      <p class="sub" style="margin-bottom:8px;">Join our Telegram channel for daily SG/US node drops whenever a server resets.</p>
+      <a class="btn btn-tg" href="https://t.me/freevpn_ph_ng" target="_blank" rel="noopener">✈️ Join @freevpn_ph_ng Now</a>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const SHARE_TARGET = 3;
-    const SHARE_TEXT = "🔥 Free daily updated SG & US V2Ray VPN nodes! Super low ping for MLBB, Free Fire, TikTok & Airdrops (zero cost):\nhttps://rewards-hub-3to.pages.dev/vpn";
-
-    // 1. Detect Facebook / Instagram In-App Browser
-    (function detectIAB() {
-      const ua = navigator.userAgent || "";
-      if (/FBAN|FBAV|Instagram|Line/i.test(ua)) {
-        document.getElementById("fbBanner").style.display = "block";
-      }
-      if (navigator.share) {
-        document.getElementById("nativeBtn").style.display = "flex";
+    // Hide secondary upsell if user already completed CPAGrip locker (redirected without ?src=share)
+    (function checkSource() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("src") !== "share" && localStorage.getItem("vip_unlocked") !== "1") {
+        // Came directly from CPAGrip completion -> keep clean delivery
+        document.getElementById("ultraCard").style.display = "none";
       }
     })();
 
-    // 2. Universal Toast
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.innerText = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2600);
+      setTimeout(() => { t.style.display = "none"; }, 2500);
     }
 
-    // 3. Bulletproof Copy (Works on old Android WebView & Chrome)
-    function safeCopy(elementId, successMsg) {
-      const text = document.getElementById(elementId).innerText.trim();
+    function safeCopyText(text, successMsg) {
+      const clean = text.trim();
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        navigator.clipboard.writeText(clean).then(() => showToast(successMsg)).catch(() => fallbackCopy(clean, successMsg));
       } else {
-        fallbackCopy(text, successMsg);
+        fallbackCopy(clean, successMsg);
       }
     }
 
@@ -142,114 +104,23 @@
         document.execCommand("copy");
         showToast(successMsg);
       } catch (e) {
-        alert("Copy this link:\n" + text);
+        alert("Copy manually:\n" + text);
       }
       document.body.removeChild(ta);
     }
 
-    // 4. Defensive CPAGrip Locker Trigger
-    function triggerLocker() {
-      const hint = document.getElementById("cpaHint");
+    function copyInvite() {
+      const invite = "🔥 Free daily updated SG & US V2Ray VPN nodes! Super low ping for MLBB, Free Fire & TikTok (zero cost): https://rewards-hub-3to.pages.dev/vpn";
+      safeCopyText(invite, "✅ Invite copied! Paste in WhatsApp/FB.");
+    }
+
+    function triggerUltra() {
       if (typeof call_locker === "function") {
-        hint.innerText = "⏳ Opening instant verification...";
-        try {
-          call_locker();
-        } catch (err) {
-          hint.innerText = "⚠️ Blocked by browser. Please open this page in Chrome or disable AdBlock.";
-        }
+        call_locker();
       } else {
-        hint.innerText = "⏳ Loading locker... If blocked, tap ⋮ -> Open in Chrome.";
-        const s = document.createElement("script");
-        s.src = "https://filestrue.com/script_include.php?id=1922628";
-        s.onload = () => {
-          if (typeof call_locker === "function") call_locker();
-        };
-        s.onerror = () => {
-          hint.innerText = "⚠️ AdBlock/FB Browser blocked unlock. Open in Chrome or use Share below.";
-        };
-        document.head.appendChild(s);
+        window.location.href = "/vpn";
       }
     }
-
-    // 5. Persistent Viral Share Counter (Survives Android WebView Reload)
-    function getShareCount() {
-      return parseInt(localStorage.getItem("vip_share_cnt") || "0", 10);
-    }
-
-    function setShareCount(n) {
-      localStorage.setItem("vip_share_cnt", String(n));
-    }
-
-    function updateShareUI() {
-      const count = getShareCount();
-      const pct = Math.min(100, Math.round((count / SHARE_TARGET) * 100));
-      document.getElementById("waBar").style.width = pct + "%";
-      document.getElementById("waText").innerText = `No time? Share to ${SHARE_TARGET} Groups/Friends to unlock free (${count} / ${SHARE_TARGET})`;
-      document.getElementById("waBtn").innerText = count >= SHARE_TARGET
-        ? "🔓 Unlocked! Tap to Open VIP Nodes"
-        : `💬 Share on WhatsApp (${count}/${SHARE_TARGET})`;
-
-      if (count >= SHARE_TARGET) {
-        localStorage.setItem("vip_unlocked", "1");
-        document.getElementById("waHint").innerText = "✅ Verified! Redirecting to VIP page...";
-        setTimeout(() => { window.location.href = "/vip?src=share"; }, 900);
-      }
-    }
-
-    function shareViaWhatsApp() {
-      if (getShareCount() >= SHARE_TARGET) {
-        window.location.href = "/vip?src=share";
-        return;
-      }
-      localStorage.setItem("vip_share_ts", String(Date.now()));
-      document.getElementById("waHint").innerText = "⏳ Send to a group/friend on WhatsApp, then switch back here...";
-      window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_TEXT);
-    }
-
-    async function shareViaNative() {
-      if (getShareCount() >= SHARE_TARGET) {
-        window.location.href = "/vip?src=share";
-        return;
-      }
-      try {
-        await navigator.share({ title: "Free Fast V2Ray VPN Nodes", text: SHARE_TEXT, url: "https://rewards-hub-3to.pages.dev/vpn" });
-        const next = getShareCount() + 1;
-        setShareCount(next);
-        document.getElementById("waHint").innerText = next < SHARE_TARGET
-          ? `✅ Share ${next}/${SHARE_TARGET} verified! Share ${SHARE_TARGET - next} more.`
-          : "✅ All shares verified! Unlocking VIP...";
-        updateShareUI();
-      } catch (e) {
-        document.getElementById("waHint").innerText = "⚠️ Share canceled. Please send to a friend or group.";
-      }
-    }
-
-    function verifyPendingShare() {
-      const ts = parseInt(localStorage.getItem("vip_share_ts") || "0", 10);
-      if (ts > 0) {
-        localStorage.removeItem("vip_share_ts");
-        const elapsed = Date.now() - ts;
-        if (elapsed >= 4000) {
-          const next = getShareCount() + 1;
-          setShareCount(next);
-          document.getElementById("waHint").innerText = next < SHARE_TARGET
-            ? `✅ Share ${next}/${SHARE_TARGET} verified! Share ${SHARE_TARGET - next} more to unlock.`
-            : "✅ All 3 shares verified! Opening VIP...";
-          updateShareUI();
-        } else {
-          document.getElementById("waHint").innerText = "⚠️ Too fast! Please actually send the message in WhatsApp and return.";
-        }
-      }
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") verifyPendingShare();
-    });
-    window.addEventListener("focus", verifyPendingShare);
-
-    // Run check on page load too (handles low-RAM Android tab reloads)
-    verifyPendingShare();
-    updateShareUI();
   </script>
 </body>
 </html>
