@@ -1,1 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PH/NG 手机狙击台 v2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { background: #0b0f19; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 14px; max-width: 540px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #1e293b; margin-bottom: 12px; }
+    .title { font-size: 17px; font-weight: 800; color: #34d399; }
+    .sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .counter { background: #1e293b; padding: 6px 10px; border-radius: 10px; font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px; }
+    .counter b { color: #38bdf8; font-size: 14px; }
+    .reset-btn { background: none; border: none; color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer; }
+    .mode-bar { display: flex; justify-content: space-between; align-items: center; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
+    .toggle-btn { padding: 6px 10px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .toggle-on { background: #059669; color: #fff; }
+    .toggle-off { background: #334155; color: #cbd5e1; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .section-label { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .ph-color { color: #38bdf8; }
+    .ng-color { color: #4ade80; }
+    .cd-tag { font-size: 11px; color: #f59e0b; font-weight: 600; }
+    .big-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; margin-bottom: 10px; transition: transform 0.1s; }
+    .big-btn:active { transform: scale(0.97); }
+    .btn-ph { background: linear-gradient(135deg, #0284c7, #2563eb); }
+    .btn-ng { background: linear-gradient(135deg, #059669, #16a34a); }
+    .preview { background: #030712; border: 1px solid #1f2937; border-radius: 10px; padding: 10px; font-size: 12px; color: #94a3b8; line-height: 1.5; margin-bottom: 12px; word-break: break-word; min-height: 44px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .link-btn { display: block; text-align: center; text-decoration: none; padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .link-btn:active { background: #334155; }
+    .footer-links { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: 11px; }
+    .footer-links a { color: #64748b; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">PH & NG 手机狙击台 v2</div>
+      <div class="sub" id="today-date">今日防封模式已就绪</div>
+    </div>
+    <div class="counter">
+      PH <b id="cnt-ph">0</b> / NG <b id="cnt-ng">0</b>
+      <button class="reset-btn" onclick="resetState()">清零</button>
+    </div>
+  </div>
+
+  <div class="mode-bar">
+    <span>新号防封：仅留 @freevpn_ph_ng（去网址）</span>
+    <button id="safe-toggle" class="toggle-btn toggle-off" onclick="toggleSafeMode()">已关闭</button>
+  </div>
+
+  <div class="card">
+    <div class="section-label">
+      <span class="ph-color">🇵🇭 菲律宾阵地</span>
+      <span class="cd-tag" id="cd-PH">可发送（建议 3~5 条/天）</span>
+    </div>
+    <button class="big-btn btn-ph" onclick="genAndCopy('PH', this)">随机生成并复制【菲语黑话】</button>
+    <div class="preview" id="preview-PH">点击上方按钮，自动生成不重样防封话术并复制...</div>
+    <div class="grid">
+      <a class="link-btn" href="https://phcorner.net/forums/globe-tm.134/" target="_blank">PHCorner Globe</a>
+      <a class="link-btn" href="https://phcorner.net/forums/smart-tnt-sun.135/" target="_blank">PHCorner Smart</a>
+      <a class="link-btn" href="https://phcorner.net/forums/dito-telecommunity.530/" target="_blank">PHCorner DITO</a>
+      <a class="link-btn" href="https://www.reddit.com/r/InternetPH/new/" target="_blank">r/InternetPH</a>
+      <a class="link-btn" href="https://netizion.com/" target="_blank">Netizion</a>
+      <a class="link-btn" href="https://tipidcp.com/" target="_blank">TipidCP</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">
+      <span class="ng-color">🇳🇬 尼日利亚阵地</span>
+      <span class="cd-tag" id="cd-NG">可发送（建议 3~5 条/天）</span>
+    </div>
+    <button class="big-btn btn-ng" onclick="genAndCopy('NG', this)">随机生成并复制【尼语黑话】</button>
+    <div class="preview" id="preview-NG">点击上方按钮，自动生成不重样防封话术并复制...</div>
+    <div class="grid">
+      <a class="link-btn" href="https://www.nairaland.com/phones" target="_blank">Nairaland Phones</a>
+      <a class="link-btn" href="https://www.nairaland.com/science" target="_blank">Nairaland Tech</a>
+      <a class="link-btn" href="https://www.nairaland.com/webmasters" target="_blank">Nairaland Web</a>
+      <a class="link-btn" href="https://www.reddit.com/r/Nigeria/new/" target="_blank">r/Nigeria</a>
+      <a class="link-btn" href="https://www.naijapals.com/" target="_blank">Naijapals</a>
+      <a class="link-btn" href="https://www.naijaloaded.com.ng/" target="_blank">Naijaloaded</a>
+    </div>
+  </div>
+
+  <div class="footer-links">
+    <a href="https://rewards-hub-3to.pages.dev/ph-forum.html" target="_blank">自检菲落地页</a>
+    <a href="https://rewards-hub-3to.pages.dev/ng-tool.html" target="_blank">自检尼落地页</a>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ops_state_v2';
+    const COOLDOWN_MS = 180000; // 3分钟防封冷却提示
+    const todayStr = new Date().toISOString().slice(0, 10);
+
+    const PH_PARTS = {
+      openers: [
+        "Lods same problem dati, ang bagal sobra ng net.",
+        "Boss kung naghahanap ka ng stable bypass ngayon,",
+        "Try mo to lods, 24ms green ping sa MLBB at walang buffering.",
+        "Grabe gastos sa load ngayon boss, buti may backup config."
+      ],
+      bodies: [
+        "nag-switch ako sa daily refreshed HTTP Custom / V2Ray config para sa Globe, DITO at TNT.",
+        "may bagong update na SG-VIP config para sa Globe/DITO/Smart no-load & speed cap bypass.",
+        "araw-araw may fresh .hc at VLESS config dun, libre lang kunin."
+      ],
+      ctas_full: [
+        "Nandito yung thread nila: rewards-hub-3to.pages.dev/ph-forum.html (reply lang para ma-unlock).",
+        "Check mo sa Telegram @freevpn_ph_ng o sa rewards-hub-3to.pages.dev/ph-forum.html.",
+        "Join ka lang sa TG @freevpn_ph_ng, naka-pin dun yung working configs today."
+      ],
+      ctas_safe: [
+        "Search mo lang sa Telegram @freevpn_ph_ng, naka-pin dun yung working configs today.",
+        "Check mo sa TG channel @freevpn_ph_ng, araw-araw may fresh update dun."
+      ]
+    };
+
+    const NG_PARTS = {
+      openers: [
+        "Omo this data tariff don tire person.",
+        "Bro no waste your money on normal sub again.",
+        "Na the exact same network issue I get last week.",
+        "Chai MTN and Airtel dey drain data anyhow these days."
+      ],
+      bodies: [
+        "I dey use one daily updated 0.0kb SNI host scanner for HA Tunnel & HTTP Custom.",
+        "Try check the live Lagos SNI host tool wey people dey use for MTN & Glo right now.",
+        "Switching to V2Ray/HA Tunnel bypass save me plenty money this month.",
+        "Just test your SIM live 0.0kb host first before you import fresh .hat or .hc files."
+      ],
+      ctas_full: [
+        "Check Telegram @freevpn_ph_ng, dem dey drop fresh files every morning.",
+        "Open rewards-hub-3to(dot)pages(dot)dev/ng-tool.html on Chrome (replace dot with .).",
+        "Search @freevpn_ph_ng on TG or check rewards-hub-3to(dot)pages(dot)dev/ng-tool.html."
+      ],
+      ctas_safe: [
+        "Just search @freevpn_ph_ng on Telegram, dem dey drop fresh .hat and .hc files every morning.",
+        "Check @freevpn_ph_ng on TG, na there I dey get working MTN & Airtel hosts."
+      ]
+    };
+
+    let memState = { date: todayStr, ph: 0, ng: 0, last_ph: 0, last_ng: 0, safe: false, last_text: "" };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === todayStr) {
+            memState = Object.assign(memState, parsed);
+          }
+        }
+      } catch (e) {}
+      renderState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memState)); } catch (e) {}
+      renderState();
+    }
+
+    function renderState() {
+      document.getElementById('today-date').innerText = '日期：' + memState.date + ' ｜ 跨天自动清零';
+      document.getElementById('cnt-ph').innerText = memState.ph;
+      document.getElementById('cnt-ng').innerText = memState.ng;
+      const btn = document.getElementById('safe-toggle');
+      btn.innerText = memState.safe ? '已开启（纯TG）' : '已关闭（带网址）';
+      btn.className = 'toggle-btn ' + (memState.safe ? 'toggle-on' : 'toggle-off');
+    }
+
+    function toggleSafeMode() {
+      memState.safe = !memState.safe;
+      saveState();
+    }
+
+    function resetState() {
+      memState.ph = 0; memState.ng = 0; memState.last_ph = 0; memState.last_ng = 0;
+      saveState();
+    }
+
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function buildUniqueText(region) {
+      const p = region === 'PH' ? PH_PARTS : NG_PARTS;
+      const ctaPool = memState.safe ? p.ctas_safe : p.ctas_full;
+      let text = '';
+      for (let i = 0; i < 6; i++) {
+        text = `${pick(p.openers)} ${pick(p.bodies)} ${pick(ctaPool)}`;
+        if (text !== memState.last_text) break;
+      }
+      memState.last_text = text;
+      return text;
+    }
+
+    function genAndCopy(region, btn) {
+      const text = buildUniqueText(region);
+      document.getElementById('preview-' + region).innerText = text;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => doneCopy(region, btn)).catch(() => fallbackCopy(text, region, btn));
+      } else {
+        fallbackCopy(text, region, btn);
+      }
+    }
+
+    function fallbackCopy(text, region, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      doneCopy(region, btn);
+    }
+
+    function doneCopy(region, btn) {
+      const old = btn.innerText;
+      btn.innerText = '已复制！切去论坛粘贴';
+      if (region === 'PH') { memState.ph += 1; memState.last_ph = Date.now(); }
+      else { memState.ng += 1; memState.last_ng = Date.now(); }
+      saveState();
+      setTimeout(() => { btn.innerText = old; }, 1400);
+    }
+
+    setInterval(() => {
+      const now = Date.now();
+      [['PH', memState.last_ph, memState.ph], ['NG', memState.last_ng, memState.ng]].forEach(([reg, ts, cnt]) => {
+        const el = document.getElementById('cd-' + reg);
+        const rem = COOLDOWN_MS - (now - ts);
+        if (rem > 0) {
+          const m = Math.floor(rem / 60000);
+          const s = Math.floor((rem % 60000) / 1000).toString().padStart(2, '0');
+          el.innerText = `建议冷却 ${m}:${s}`;
+          el.style.color = '#f59e0b';
+        } else if (cnt >= 5) {
+          el.innerText = `今日已发 ${cnt} 条（注意防封）`;
+          el.style.color = '#f43f5e';
+        } else {
+          el.innerText = '可发送（建议 3~5 条/天）';
+          el.style.color = '#34d399';
+        }
+      });
+    }, 1000);
+
+    loadState();
+  </script>
+</body>
+</html>
 
