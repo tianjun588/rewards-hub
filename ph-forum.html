@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHNetHub — Pinoy FreeNet, Globe/DITO No-Load & MLBB Config Forum</title>
+  <meta name="description" content="Daily updated Globe, TM, DITO, Smart & TNT No-Load HTTP Custom and V2Ray configs shared by Pinoy members." />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden font-sans">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div>
+        <span class="text-lg font-extrabold tracking-tight text-emerald-400">PHNetHub</span>
+        <span class="ml-2 text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">PH 2026</span>
+      </div>
+      <a href=" " target="_blank" class="text-xs bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-lg font-semibold">
+        Join Telegram
+      </a >
+    </div>
+  </header>
+
+  <!-- Category Tabs -->
+  <div class="max-w-2xl mx-auto px-4 pt-3 pb-2 flex gap-2 overflow-x-auto no-scrollbar">
+    <button onclick="filterThreads('all')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shrink-0">All Threads</button>
+    <button onclick="filterThreads('globe')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">Globe / TM</button>
+    <button onclick="filterThreads('dito')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">DITO V2Ray</button>
+    <button onclick="filterThreads('smart')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 shrink-0">Smart / TNT</button>
+  </div>
+
+  <!-- Thread List -->
+  <main class="max-w-2xl mx-auto px-4 py-3 space-y-3" id="thread-list"></main>
+
+  <!-- Thread Detail & Reply-to-Unlock Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex justify-between items-start gap-3">
+        <div>
+          <span id="m-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
+          <h2 id="m-title" class="text-base font-bold mt-1 text-white"></h2>
+          <p id="m-meta" class="text-xs text-slate-400 mt-0.5"></p >
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl leading-none px-2">&times;</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4 text-sm">
+        <p id="m-body" class="text-slate-300 leading-relaxed"></p >
+
+        <!-- Hidden Content Box -->
+        <div id="locked-box" class="rounded-xl border border-dashed border-amber-500/60 bg-amber-500/10 p-4 text-center">
+          <p class="text-amber-300 font-bold text-xs uppercase tracking-wider">Hidden Config (.hc / VLESS)</p >
+          <p class="text-xs text-slate-300 mt-1">Post a quick reply below (e.g. "Salamat lods") to unlock the direct download button.</p >
+        </div>
+
+        <div id="unlocked-box" class="hidden rounded-xl border border-emerald-500 bg-emerald-500/10 p-4 text-center space-y-2.5">
+          <p class="text-emerald-300 font-bold text-xs uppercase">Unlocked! Server Status: 24ms ONLINE</p >
+          <a href="https://rewards-hub-3to.pages.dev/vpn.html" class="block w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">
+            Download Today's Config File (.hc / V2Ray)
+          </a >
+          <a href="https://t.me/freevpn_ph_ng" target="_blank" class="block text-xs text-sky-400 underline">
+            Get daily auto-push on Telegram @freevpn_ph_ng
+          </a >
+        </div>
+
+        <!-- Comments -->
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase mb-2">Recent Pinoy Replies</h3>
+          <div id="m-comments" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Reply Form -->
+      <form onsubmit="submitReply(event)" class="p-3 border-t border-slate-800 bg-slate-950 flex gap-2">
+        <input id="reply-input" type="text" required placeholder="Type 'Salamat lods' to unlock link..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shrink-0">Reply</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const THREADS = [
+      {
+        id: 1, cat: "globe", badge: "PINNED · GLOBE/TM",
+        title: "[WORKING] Globe & TM No-Load HTTP Custom 24ms SG-VIP (No Blocking)",
+        author: "KuyaConfig_PH", views: "4.8k", replies: 128,
+        body: "Tested today on Globe & TM SIM (Luzon, Visayas, Mindanao). Stable 24ms-29ms green ping in MLBB Rank & 1080p YouTube. Import directly to HTTP Custom v4.8.",
+        comments: [
+          { u: "jayson_mlbb", t: "Salamat lods! Legit 25ms dito sa QC area, walang red ping." },
+          { u: "marky_cebu", t: "Connected agad boss kahit zero load sa TM sim ko. Ty!" }
+        ]
+      },
+      {
+        id: 2, cat: "dito", badge: "HOT · DITO SIM",
+        title: "DITO No-Load & Data Bypass V2RayNG VLESS Config (Updated Today)",
+        author: "PinoyTunnel", views: "3.2k", replies: 94,
+        body: "Fresh SG-Edge VLESS node for DITO Telecommunity users. Works on v2rayNG, NetMod, and Shadowrocket iOS. Zero deduct on promo data.",
+        comments: [
+          { u: "renz_davao", t: "Working sa DITO sim ko lods, ang bilis mag-load ng TikTok!" },
+          { u: "angel_ph", t: "Pa-try po boss, feedback later. Salamat!" }
+        ]
+      },
+      {
+        id: 3, cat: "smart", badge: "NEW · SMART/TNT",
+        title: "Smart / TNT / Sun UnliData Speed Cap Bypass + No-Load Tunnel",
+        author: "ManilaEdge_Dev", views: "2.1k", replies: 67,
+        body: "Fixes Smart/TNT throttling on TikTok, Facebook & MLBB. Daily refreshed proxy routing via Singapore gaming server.",
+        comments: [
+          { u: "paolo_tnt", t: "Solid to boss, nawala yung lag sa TNT UnliData ko." }
+        ]
+      }
+    ];
+
+    let activeThread = null;
+
+    function renderList(filter = "all") {
+      const box = document.getElementById("thread-list");
+      box.innerHTML = "";
+      THREADS.filter(t => filter === "all" || t.cat === filter).forEach(t => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 cursor-pointer transition";
+        card.onclick = () => openThread(t.id);
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] mb-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">${t.badge}</span>
+            <span class="text-slate-500">${t.views} views · ${t.replies} replies</span>
+          </div>
+          <h2 class="font-bold text-sm text-white leading-snug">${t.title}</h2>
+          <p class="text-xs text-slate-400 mt-1.5">Posted by <span class="text-slate-300 font-medium">${t.author}</span> · Updated Today</p >
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function filterThreads(cat) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("bg-emerald-600", "text-white");
+        b.classList.add("bg-slate-800", "text-slate-300");
+      });
+      event.target.classList.remove("bg-slate-800", "text-slate-300");
+      event.target.classList.add("bg-emerald-600", "text-white");
+      renderList(cat);
+    }
+
+    function openThread(id) {
+      activeThread = THREADS.find(t => t.id === id);
+      document.getElementById("m-badge").textContent = activeThread.badge;
+      document.getElementById("m-title").textContent = activeThread.title;
+      document.getElementById("m-meta").textContent = `By ${activeThread.author} · ${activeThread.views} views`;
+      document.getElementById("m-body").textContent = activeThread.body;
+
+      const unlocked = localStorage.getItem("ph_unlocked_" + id) === "1";
+      document.getElementById("locked-box").classList.toggle("hidden", unlocked);
+      document.getElementById("unlocked-box").classList.toggle("hidden", !unlocked);
+      renderComments();
+      document.getElementById("modal").classList.remove("hidden");
+    }
+
+    function renderComments() {
+      const cBox = document.getElementById("m-comments");
+      cBox.innerHTML = "";
+      activeThread.comments.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "p-2.5 rounded-xl bg-slate-800/70 text-xs";
+        const strong = document.createElement("strong");
+        strong.className = "text-emerald-400 mr-1.5";
+        strong.textContent = c.u + ":";
+        const span = document.createElement("span");
+        span.className = "text-slate-200";
+        span.textContent = c.t;
+        div.append(strong, span);
+        cBox.appendChild(div);
+      });
+    }
+
+    function submitReply(e) {
+      e.preventDefault();
+      const input = document.getElementById("reply-input");
+      const text = input.value.trim();
+      if (!text || !activeThread) return;
+      activeThread.comments.unshift({ u: "You (Guest)", t: text });
+      localStorage.setItem("ph_unlocked_" + activeThread.id, "1");
+      input.value = "";
+      document.getElementById("locked-box").classList.add("hidden");
+      document.getElementById("unlocked-box").classList.remove("hidden");
+      renderComments();
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.add("hidden");
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
