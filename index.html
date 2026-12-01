@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>24ms Low-Latency Config &amp; Free Data File</title>
+  <script type="text/javascript" src="https://installyourfiles.com/script_include.php?id=1922628"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -93,19 +94,6 @@
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
     }
     .btn:active { transform: scale(0.98); background: #059669; }
-    .btn:disabled { opacity: 0.7; cursor: wait; }
-    .status-box {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.45;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      text-align: left;
-    }
     .footer {
       margin-top: 16px;
       font-size: 12px;
@@ -142,11 +130,9 @@
       <strong>Anti-Bot Check:</strong> To prevent bots from abusing our free server resources, complete 1 quick free step below to unlock the download.
     </div>
 
-    <button class="btn" id="unlock-btn" type="button">
+    <button class="btn" type="button" onclick="call_locker();">
       &#128275; UNLOCK &amp; DOWNLOAD FILE
     </button>
-
-    <div class="status-box" id="status-box"></div>
 
     <div class="footer">
       Need help? Join Telegram: <a href="https://t.me/freevpn_ph_ng" target="_blank" rel="noopener">@freevpn_ph_ng</a>
@@ -154,88 +140,9 @@
   </div>
 
   <script>
-    (function () {
-      const LOCKER_CONFIG = {
-        id: "1922628",
-        domains: [
-          "https://installyourfiles.com/script_include.php?id=1922628",
-          "https://filestrue.com/script_include.php?id=1922628"
-        ],
-        pollIntervalMs: 250,
-        maxWaitMs: 4500
-      };
-
-      const d = new Date();
-      const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-      document.getElementById("live-date").textContent = months[d.getMonth()] + " " + d.getDate();
-
-      let currentDomainIdx = 0;
-      let isBusy = false;
-
-      function loadLockerScript(index) {
-        if (index >= LOCKER_CONFIG.domains.length) return;
-        const s = document.createElement("script");
-        s.type = "text/javascript";
-        s.async = true;
-        s.src = LOCKER_CONFIG.domains[index];
-        s.onerror = function () {
-          currentDomainIdx = index + 1;
-          loadLockerScript(currentDomainIdx);
-        };
-        document.head.appendChild(s);
-      }
-
-      // 页面加载后立即异步预加载主域名，失败自动切备用域名
-      loadLockerScript(0);
-
-      const btn = document.getElementById("unlock-btn");
-      const statusBox = document.getElementById("status-box");
-
-      btn.addEventListener("click", function () {
-        if (isBusy) return;
-        statusBox.style.display = "none";
-
-        if (typeof window.call_locker === "function") {
-          window.call_locker();
-          return;
-        }
-
-        isBusy = true;
-        const originalText = btn.innerHTML;
-        btn.disabled = true;
-        btn.textContent = "Connecting to Verification Server...";
-
-        let elapsed = 0;
-        const timer = setInterval(function () {
-          elapsed += LOCKER_CONFIG.pollIntervalMs;
-
-          if (typeof window.call_locker === "function") {
-            clearInterval(timer);
-            isBusy = false;
-            btn.disabled = false;
-            btn.innerHTML = originalText;
-            window.call_locker();
-            return;
-          }
-
-          // 若等待过半仍未就绪，强制触发一次备用域名加载
-          if (elapsed === 2000 && currentDomainIdx === 0) {
-            currentDomainIdx = 1;
-            loadLockerScript(1);
-          }
-
-          if (elapsed >= LOCKER_CONFIG.maxWaitMs) {
-            clearInterval(timer);
-            isBusy = false;
-            btn.disabled = false;
-            btn.innerHTML = originalText;
-            statusBox.innerHTML =
-              "<strong>Verification blocked:</strong> Please disable your AdBlocker or switch VPN/network, then tap the button again.";
-            statusBox.style.display = "block";
-          }
-        }, LOCKER_CONFIG.pollIntervalMs);
-      });
-    })();
+    const d = new Date();
+    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    document.getElementById("live-date").textContent = months[d.getMonth()] + " " + d.getDate();
   </script>
 </body>
 </html>
