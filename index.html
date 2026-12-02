@@ -410,5 +410,146 @@
 
     detectCountry();
 </script>
+<!-- === 1变3 病毒裂变锁屏插件 开始 === -->
+<style>
+  #viral-gate-overlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(9, 13, 22, 0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+  }
+  .vg-card {
+    width: 100%; max-width: 400px;
+    background: #131b2e; border: 1px solid #263554;
+    border-radius: 16px; padding: 24px 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+  .vg-badge {
+    display: inline-block; background: rgba(16, 185, 129, 0.15);
+    color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+    font-size: 12px; font-weight: 700; padding: 4px 10px;
+    border-radius: 999px; margin-bottom: 12px;
+  }
+  .vg-title { font-size: 20px; font-weight: 800; line-height: 1.3; margin: 0 0 8px; }
+  .vg-desc { font-size: 13.5px; color: #94a3b8; line-height: 1.5; margin: 0 0 18px; }
+  .vg-progress-wrap {
+    background: #0b101d; border-radius: 10px; padding: 12px;
+    border: 1px solid #1e293b; margin-bottom: 18px;
+  }
+  .vg-progress-top {
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-weight: 700; margin-bottom: 8px;
+  }
+  .vg-bar-bg {
+    width: 100%; height: 12px; background: #1e293b;
+    border-radius: 999px; overflow: hidden;
+  }
+  .vg-bar-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    transition: width 0.4s ease;
+  }
+  .vg-btn {
+    width: 100%; border: none; border-radius: 12px;
+    padding: 14px 16px; font-size: 15px; font-weight: 700;
+    color: #fff; cursor: pointer; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.1s ease, opacity 0.2s;
+  }
+  .vg-btn:active { transform: scale(0.98); }
+  .vg-btn-wa { background: #22c55e; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3); }
+  .vg-btn-ms { background: #2563eb; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3); }
+  .vg-status { font-size: 12.5px; color: #fbbf24; min-height: 18px; margin-top: 6px; font-weight: 600; }
+  .vg-footer { margin-top: 14px; font-size: 12px; color: #64748b; }
+  .vg-footer a { color: #38bdf8; text-decoration: none; }
+</style>
+
+<div id="viral-gate-overlay">
+  <div class="vg-card">
+    <div class="vg-badge">🔥 PH & NG VIP SERVER • LIMITED SLOTS</div>
+    <h2 class="vg-title">Share With 3 Friends to Unlock Rewards & 24ms Config</h2>
+    <p class="vg-desc">High traffic detected. Share this link with <b>3 friends or groups</b> on WhatsApp / Messenger to unlock instant access below.</p >
+    
+    <div class="vg-progress-wrap">
+      <div class="vg-progress-top">
+        <span>Unlock Progress</span>
+        <span id="vg-count-text" style="color:#34d399;">0 / 3 Shares</span>
+      </div>
+      <div class="vg-bar-bg">
+        <div class="vg-bar-fill" id="vg-bar"></div>
+      </div>
+    </div>
+
+    <button class="vg-btn vg-btn-wa" onclick="handleViralShare('wa')">
+      📲 Share on WhatsApp (1/3)
+    </button>
+    <button class="vg-btn vg-btn-ms" onclick="handleViralShare('ms')">
+      💬 Share on Messenger / Other
+    </button>
+
+    <div class="vg-status" id="vg-status-msg"></div>
+    <div class="vg-footer">Daily configs & updates: <a href=" " target="_blank">@freevpn_ph_ng</a ></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TARGET_SHARES = 3;
+  const SHARE_URL = "https://rewards-hub-3to.pages.dev";
+  const SHARE_TEXT = "Free 24ms low-ping data config + instant mobile rewards for PH & NG! Claim yours here before slots close: " + SHARE_URL;
+  
+  let shares = parseInt(localStorage.getItem("vg_shares_v1") || "0", 10);
+  let verifying = false;
+
+  function updateUI() {
+    const overlay = document.getElementById("viral-gate-overlay");
+    if (shares >= TARGET_SHARES) {
+      if (overlay) overlay.style.display = "none";
+      return;
+    }
+    const pct = Math.min(100, Math.round((shares / TARGET_SHARES) * 100));
+    document.getElementById("vg-bar").style.width = pct + "%";
+    document.getElementById("vg-count-text").innerText = shares + " / " + TARGET_SHARES + " Shares";
+  }
+
+  window.handleViralShare = function(platform) {
+    if (verifying || shares >= TARGET_SHARES) return;
+    verifying = true;
+    const statusEl = document.getElementById("vg-status-msg");
+    statusEl.innerText = "⏳ Opening share & verifying...";
+
+    if (platform === "wa") {
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_TEXT), "_blank");
+    } else {
+      if (navigator.share) {
+        navigator.share({ title: "Free VIP Config & Rewards", text: SHARE_TEXT, url: SHARE_URL }).catch(function(){});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(SHARE_TEXT);
+        statusEl.innerText = "📋 Link copied! Paste it to a friend...";
+      }
+    }
+
+    setTimeout(function() {
+      shares += 1;
+      localStorage.setItem("vg_shares_v1", shares.toString());
+      verifying = false;
+      if (shares >= TARGET_SHARES) {
+        statusEl.style.color = "#34d399";
+        statusEl.innerText = "✅ Unlocked! Loading your rewards...";
+        setTimeout(updateUI, 600);
+      } else {
+        statusEl.innerText = "✅ Verified! Share with " + (TARGET_SHARES - shares) + " more friend(s) to unlock.";
+        updateUI();
+      }
+    }, 2400);
+  };
+
+  updateUI();
+})();
+</script>
+<!-- === 1变3 病毒裂变锁屏插件 结束 === -->
 </body>
 </html>
